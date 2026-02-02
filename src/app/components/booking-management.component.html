@@ -1,0 +1,508 @@
+<div appCard class="bg-white rounded-lg shadow-sm border">
+  <div class="p-6">
+    <h3 class="text-[#003366] font-semibold flex items-center gap-2 mb-6">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+      Booking Details Management
+    </h3>
+
+    <!-- Tabs -->
+    <div class="border-b border-gray-200 mb-6">
+      <div class="flex" [class]="totalTabs === 1 ? 'grid-cols-1' : totalTabs === 2 ? 'grid-cols-2' : 'grid-cols-3'">
+        @if (hasFlight) {
+          <button
+            type="button"
+            class="px-6 py-3 text-sm font-medium border-b-2 flex items-center gap-2"
+            [class]="activeTab === 'flight' ? 'border-[#007BFF] text-[#007BFF]' : 'border-transparent text-gray-500 hover:text-gray-700'"
+            (click)="activeTab = 'flight'"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            Flight
+          </button>
+        }
+        @if (hasHotel) {
+          <button
+            type="button"
+            class="px-6 py-3 text-sm font-medium border-b-2 flex items-center gap-2"
+            [class]="activeTab === 'hotel' ? 'border-[#007BFF] text-[#007BFF]' : 'border-transparent text-gray-500 hover:text-gray-700'"
+            (click)="activeTab = 'hotel'"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/></svg>
+            Hotel
+          </button>
+        }
+        @if (hasVehicle) {
+          <button
+            type="button"
+            class="px-6 py-3 text-sm font-medium border-b-2 flex items-center gap-2"
+            [class]="activeTab === 'vehicle' ? 'border-[#007BFF] text-[#007BFF]' : 'border-transparent text-gray-500 hover:text-gray-700'"
+            (click)="activeTab = 'vehicle'"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            Vehicle
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Flight Tab Content -->
+    @if (activeTab === 'flight' && hasFlight) {
+      <div class="space-y-6">
+        <!-- Assignment Section -->
+        <div class="border-l-4 border-[#007BFF] bg-blue-50 rounded-r-lg p-4">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#007BFF] mt-0.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="flex-1">
+              <h4 class="font-medium text-[#007BFF]">Assign Flight Booking</h4>
+              <p class="text-sm text-gray-600 mt-1">Delegate this flight booking task to a specific admin user</p>
+              <div class="mt-3 flex items-center gap-3">
+                <select
+                  [(ngModel)]="selectedAdmin"
+                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                >
+                  <option value="">Select admin to assign this flight booking to...</option>
+                  @for (admin of adminUsers; track admin.id) {
+                    <option [value]="admin.id">{{ admin.name }} - {{ admin.department }}</option>
+                  }
+                </select>
+                <button
+                  appButton
+                  class="px-4 py-2 border border-[#007BFF] text-[#007BFF] rounded-md hover:bg-blue-50 flex items-center gap-2 bg-white"
+                  [disabled]="!selectedAdmin"
+                  (click)="handleAssignRequest('flight')"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Assign
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-gray-200">
+
+        <!-- Flight Details Form -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Airline <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="flightDetails.airline"
+              placeholder="e.g., American Airlines"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Flight Number <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="flightDetails.flightNumber"
+              placeholder="e.g., AA1234"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Departure Time</label>
+            <input
+              type="datetime-local"
+              [(ngModel)]="flightDetails.departureTime"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Ticket Price</label>
+            <div class="flex gap-2">
+              <input
+                type="number"
+                [(ngModel)]="flightDetails.ticketPrice"
+                placeholder="0.00"
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+              <select
+                [(ngModel)]="flightDetails.currency"
+                class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return Flight (if round trip) -->
+        @if (isRoundTrip) {
+          <hr class="border-gray-200">
+          <h4 class="font-semibold text-[#007BFF]">Return Flight Details</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Return Airline <span class="text-red-500">*</span></label>
+              <input
+                type="text"
+                [(ngModel)]="flightDetails.returnAirline"
+                placeholder="e.g., American Airlines"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Return Flight Number <span class="text-red-500">*</span></label>
+              <input
+                type="text"
+                [(ngModel)]="flightDetails.returnFlightNumber"
+                placeholder="e.g., AA5678"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Return Departure Time</label>
+              <input
+                type="datetime-local"
+                [(ngModel)]="flightDetails.returnDepartureTime"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Return Ticket Price</label>
+              <div class="flex gap-2">
+                <input
+                  type="number"
+                  [(ngModel)]="flightDetails.returnTicketPrice"
+                  placeholder="0.00"
+                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+                <select
+                  [(ngModel)]="flightDetails.returnCurrency"
+                  class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="INR">INR</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Additional Flight Details -->
+        <hr class="border-gray-200">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-[#007BFF]">Additional Flight Details</h4>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Notes & Additional Information</label>
+            <p class="text-xs text-gray-500">Enter any additional flight details, booking notes, special requirements, or copy/paste relevant information here.</p>
+            <div class="border border-gray-300 rounded-md">
+              <div class="flex items-center gap-1 p-2 border-b border-gray-200 bg-gray-50">
+                <button type="button" class="p-1.5 hover:bg-gray-200 rounded" title="Bold"><strong>B</strong></button>
+                <button type="button" class="p-1.5 hover:bg-gray-200 rounded" title="Italic"><em>I</em></button>
+                <button type="button" class="p-1.5 hover:bg-gray-200 rounded" title="Underline"><u>U</u></button>
+              </div>
+              <textarea
+                [(ngModel)]="flightDetails.additionalDetails"
+                placeholder="e.g., Booking confirmation details, special meal requests, seat preferences..."
+                rows="4"
+                class="w-full px-3 py-2 focus:outline-none focus:ring-0 border-0"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flight Documents -->
+        <hr class="border-gray-200">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-[#007BFF]">Flight Documents</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Tickets</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('flight', 'tickets', $event)" class="w-full"/>
+              @for (file of flightDetails.documents.tickets; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('flight', 'tickets', $index)">×</button>
+                </div>
+              }
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Invoices</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('flight', 'invoices', $event)" class="w-full"/>
+              @for (file of flightDetails.documents.invoices; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('flight', 'invoices', $index)">×</button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Hotel Tab Content -->
+    @if (activeTab === 'hotel' && hasHotel) {
+      <div class="space-y-6">
+        <!-- Assignment Section -->
+        <div class="border-l-4 border-purple-500 bg-purple-50 rounded-r-lg p-4">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-purple-500 mt-0.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="flex-1">
+              <h4 class="font-medium text-purple-700">Assign Hotel Booking</h4>
+              <p class="text-sm text-gray-600 mt-1">Delegate this hotel booking task to a specific admin user</p>
+              <div class="mt-3 flex items-center gap-3">
+                <select
+                  [(ngModel)]="selectedAdmin"
+                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white"
+                >
+                  <option value="">Select admin to assign this hotel booking to...</option>
+                  @for (admin of adminUsers; track admin.id) {
+                    <option [value]="admin.id">{{ admin.name }} - {{ admin.department }}</option>
+                  }
+                </select>
+                <button
+                  appButton
+                  class="px-4 py-2 border border-purple-500 text-purple-700 rounded-md hover:bg-purple-50 flex items-center gap-2 bg-white"
+                  [disabled]="!selectedAdmin"
+                  (click)="handleAssignRequest('hotel')"
+                >
+                  Assign
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-gray-200">
+
+        <!-- Hotel Details Form -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Hotel Name <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="hotelDetails.hotelName"
+              placeholder="e.g., Grand Plaza Hotel"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700">Hotel Address</label>
+            <textarea
+              [(ngModel)]="hotelDetails.hotelAddress"
+              placeholder="Complete hotel address"
+              rows="2"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            ></textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Check-in Date</label>
+            <input
+              type="date"
+              [(ngModel)]="hotelDetails.checkInDate"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Check-out Date</label>
+            <input
+              type="date"
+              [(ngModel)]="hotelDetails.checkOutDate"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Total Amount</label>
+            <div class="flex gap-2">
+              <input
+                type="number"
+                [(ngModel)]="hotelDetails.totalAmount"
+                placeholder="0.00"
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+              <select
+                [(ngModel)]="hotelDetails.currency"
+                class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel Documents -->
+        <hr class="border-gray-200">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-purple-700">Hotel Documents</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Vouchers</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('hotel', 'vouchers', $event)" class="w-full"/>
+              @for (file of hotelDetails.documents.vouchers; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('hotel', 'vouchers', $index)">×</button>
+                </div>
+              }
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Invoices</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('hotel', 'invoices', $event)" class="w-full"/>
+              @for (file of hotelDetails.documents.invoices; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('hotel', 'invoices', $index)">×</button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Vehicle Tab Content -->
+    @if (activeTab === 'vehicle' && hasVehicle) {
+      <div class="space-y-6">
+        <!-- Assignment Section -->
+        <div class="border-l-4 border-orange-500 bg-orange-50 rounded-r-lg p-4">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-500 mt-0.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="flex-1">
+              <h4 class="font-medium text-orange-700">Assign Vehicle Booking</h4>
+              <p class="text-sm text-gray-600 mt-1">Delegate this vehicle booking task to a specific admin user</p>
+              <div class="mt-3 flex items-center gap-3">
+                <select
+                  [(ngModel)]="selectedAdmin"
+                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white"
+                >
+                  <option value="">Select admin to assign this vehicle booking to...</option>
+                  @for (admin of adminUsers; track admin.id) {
+                    <option [value]="admin.id">{{ admin.name }} - {{ admin.department }}</option>
+                  }
+                </select>
+                <button
+                  appButton
+                  class="px-4 py-2 border border-orange-500 text-orange-700 rounded-md hover:bg-orange-50 flex items-center gap-2 bg-white"
+                  [disabled]="!selectedAdmin"
+                  (click)="handleAssignRequest('vehicle')"
+                >
+                  Assign
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-gray-200">
+
+        <!-- Vehicle Details Form -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Vehicle Number</label>
+            <input
+              type="text"
+              [(ngModel)]="vehicleDetails.vehicleNumber"
+              placeholder="e.g., ABC-1234"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Driver Name <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="vehicleDetails.driverName"
+              placeholder="Driver's full name"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Driver Contact</label>
+            <input
+              type="text"
+              [(ngModel)]="vehicleDetails.driverContact"
+              placeholder="Phone number"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Pickup Time</label>
+            <input
+              type="datetime-local"
+              [(ngModel)]="vehicleDetails.pickupTime"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Drop Time</label>
+            <input
+              type="datetime-local"
+              [(ngModel)]="vehicleDetails.dropTime"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-700">Total Amount</label>
+            <div class="flex gap-2">
+              <input
+                type="number"
+                [(ngModel)]="vehicleDetails.totalAmount"
+                placeholder="0.00"
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+              <select
+                [(ngModel)]="vehicleDetails.currency"
+                class="w-24 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Documents -->
+        <hr class="border-gray-200">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-orange-700">Vehicle Documents</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Vouchers</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('vehicle', 'vouchers', $event)" class="w-full"/>
+              @for (file of vehicleDetails.documents.vouchers; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('vehicle', 'vouchers', $index)">×</button>
+                </div>
+              }
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-gray-700">Invoices</label>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" (change)="handleFileUpload('vehicle', 'invoices', $event)" class="w-full"/>
+              @for (file of vehicleDetails.documents.invoices; track $index) {
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span class="text-sm">{{ file.name }}</span>
+                  <button type="button" class="text-red-500 hover:text-red-700" (click)="removeFile('vehicle', 'invoices', $index)">×</button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Save Button -->
+    <div class="mt-8 flex justify-end">
+      <button
+        appButton
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-md flex items-center gap-2"
+        [disabled]="!isFormValid() || isProcessing"
+        (click)="handleSave()"
+      >
+        {{ isProcessing ? 'Saving...' : 'Save All Booking Details' }}
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,127 @@
+<div class="max-w-7xl mx-auto space-y-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl text-[#003366] mb-2">Finance Document Center</h1>
+      <p class="text-gray-500">Download passport and visa documents for international travel requests</p>
+    </div>
+    <div class="flex items-center gap-2 text-sm text-gray-500">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      <span>Finance Team Access</span>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div appCard class="bg-white rounded-lg shadow-sm border">
+    <div class="p-6">
+      <div class="flex items-center gap-2 text-[#003366] text-lg font-semibold mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filters & Search
+      </div>
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label class="text-sm font-medium text-gray-700 mb-1 block">Search</label>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              placeholder="Employee, destination, document, or request ID..."
+              [(ngModel)]="searchTerm"
+              class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents Table -->
+  <div appCard class="bg-white rounded-lg shadow-sm border">
+    <div class="p-6">
+      <div class="flex items-center gap-2 text-[#003366] text-lg font-semibold mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        International Travel Documents ({{ filteredDocuments.length }})
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-gray-200">
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Request ID</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Employee</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Destination</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Document</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Type</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Upload Date</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Size</th>
+              <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Request Status</th>
+              <th class="text-right py-3 px-4 text-sm font-medium text-gray-500">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (filteredDocuments.length === 0) {
+              <tr>
+                <td colspan="9" class="text-center py-8 text-gray-500">
+                  No documents found matching your criteria
+                </td>
+              </tr>
+            } @else {
+              @for (item of filteredDocuments; track item.id) {
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
+                  <td class="py-3 px-4">
+                    <span class="px-2 py-1 text-xs rounded border border-[#003366] text-[#003366]">
+                      {{ item.request.id }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span>{{ item.request.employeeName }}</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-4">{{ item.request.arrivalCity }}</td>
+                  <td class="py-3 px-4 font-medium">{{ item.name }}</td>
+                  <td class="py-3 px-4">
+                    <span [class]="'px-2 py-1 text-xs rounded-full border ' + (item.type === 'passport' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-purple-100 text-purple-800 border-purple-200')">
+                      {{ item.type === 'passport' ? 'Passport' : 'Visa' }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4">
+                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                      {{ item.uploadDate }}
+                    </div>
+                  </td>
+                  <td class="py-3 px-4 text-sm text-gray-500">{{ item.size }}</td>
+                  <td class="py-3 px-4">
+                    <span [class]="'px-2 py-1 text-xs rounded-full border flex items-center gap-1 w-fit ' + getStatusBadgeClass(item.request.status)">
+                      @if (item.request.status === 'manager-approved' || item.request.status === 'booked' || item.request.status === 'completed') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      }
+                      @if (item.request.status === 'pending') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      }
+                      @if (item.request.status === 'manager-rejected') {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                      }
+                      {{ getStatusLabel(item.request.status) }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-right">
+                    <button
+                      (click)="handleDownload(item)"
+                      class="flex items-center gap-1 px-3 py-1 text-sm border border-[#007BFF] text-[#007BFF] rounded hover:bg-blue-50 ml-auto"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                      Download
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

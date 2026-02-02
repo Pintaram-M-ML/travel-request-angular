@@ -1,0 +1,110 @@
+@if (showNewRequest) {
+  <app-travel-request-wizard
+    (onComplete)="showNewRequest = false"
+    (onCancel)="showNewRequest = false"
+  ></app-travel-request-wizard>
+} @else {
+<div class="min-h-screen bg-[#F5F5F5]">
+  <!-- Header -->
+  <div class="bg-white border-b border-gray-200 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#003366] rounded-full flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-semibold text-[#003366]">Travel Request System</h1>
+            <p class="text-sm text-gray-600">Corporate Travel Management</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Role Switcher -->
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-gray-600">View as:</span>
+          @for (role of roles; track role) {
+            <button
+              appButton
+              [variant]="currentUser.role === role ? 'default' : 'outline'"
+              size="sm"
+              (click)="switchRole(role)"
+              [class]="currentUser.role === role
+                ? 'bg-[#003366] hover:bg-[#004080]'
+                : 'border-[#003366] text-[#003366] hover:bg-[#003366] hover:text-white'"
+            >
+              <span class="ml-1">{{ getRoleDisplayName(role) }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- User Profile -->
+        <div class="flex items-center gap-3 pl-4 border-l">
+          <div class="text-right">
+            <p class="text-sm font-medium text-gray-900">{{ currentUser.name }}</p>
+            <span
+              appBadge
+              [class]="'text-xs ' + getRoleBadgeColor(currentUser.role)"
+            >
+              <span class="ml-1">{{ getRoleDisplayName(currentUser.role) }}</span>
+            </span>
+          </div>
+          <div class="w-8 h-8 bg-[#007BFF] rounded-full flex items-center justify-center">
+            <span class="text-white text-sm font-medium">
+              {{ getInitials(currentUser.name) }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto p-6">
+    <!-- Quick Stats -->
+    <div class="mb-6 flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold text-[#003366] mb-1">
+          Welcome back, {{ currentUser.name.split(' ')[0] }}!
+        </h2>
+        <p class="text-gray-600">
+          {{ currentUser.department }} • {{ currentUser.email }}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="text-center">
+          <div class="text-2xl font-bold text-[#003366]">{{ getQuickStats().primary }}</div>
+          <div class="text-sm text-gray-600">{{ getQuickStats().primaryLabel }}</div>
+        </div>
+
+        @if (currentUser.role === 'employee') {
+          <button
+            appButton
+            (click)="showNewRequest = true"
+            class="bg-[#007BFF] hover:bg-blue-600"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            New Travel Request
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Role-based Dashboard Content -->
+    @if (currentUser.role === 'employee') {
+      <app-employee-dashboard [currentUser]="currentUser"></app-employee-dashboard>
+    }
+    @if (currentUser.role === 'manager') {
+      <app-manager-dashboard [currentUser]="currentUser"></app-manager-dashboard>
+    }
+    @if (currentUser.role === 'admin') {
+      <app-admin-dashboard [currentUser]="currentUser"></app-admin-dashboard>
+    }
+    @if (currentUser.role === 'finance') {
+      <app-finance-dashboard></app-finance-dashboard>
+    }
+  </div>
+</div>
+}
